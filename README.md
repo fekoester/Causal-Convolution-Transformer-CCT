@@ -1,5 +1,20 @@
 # Causal Convolution Transformer (CCT)
 
+**A GPT-style language model with a causal-convolution residual branch in every block, plus a minimal, resumable training pipeline and an ablation script.**
+
+[![CI](https://github.com/fekoester/Causal-Convolution-Transformer-CCT/actions/workflows/ci.yml/badge.svg)](https://github.com/fekoester/Causal-Convolution-Transformer-CCT/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
+[![PyTorch](https://img.shields.io/badge/PyTorch-2.1%2B-ee4c2c.svg)](pyproject.toml)
+
+<p align="center">
+  <img src="assets/architecture.png" width="820" alt="CCT block: K parallel causal Conv1d paths added to the residual stream, then a parallel attention + MLP block">
+  <br>
+  <em>(a) One CCT block: K causal convolution paths (LayerNorm, GELU on all but the last, scaled by s = 1/K) are
+  added to the residual stream before a GPT-J-style parallel attention + MLP update. (b) The convolution is causal:
+  the output at position t depends only on the last L+1 inputs. Drawn by <code>assets/make_architecture.py</code>.</em>
+</p>
+
 CCT is a compact GPT-style language model that adds a **causal convolution residual path** to each transformer block. The convolution gives every block a cheap, explicit view of the last few tokens. Attention can then spend its capacity on longer-range structure.
 
 This repo contains a minimal training pipeline:
@@ -159,3 +174,14 @@ The tests check:
 - `model.generate()` with a top-k guard
 - `scripts/benchmark.py`
 - tests, CI, pyproject, trimmed requirements, tiktoken for GPT-2 BPE
+
+## Related projects
+
+- [latent-class-priors-lm](https://github.com/fekoester/latent-class-priors-lm): do distributional word-class priors help LM embeddings? Toy worlds, TinyStories with controls, FineWeb.
+- [LAERC](https://github.com/fekoester/LAERC): a language model built from frozen random reservoirs with a learned, content-dependent readout instead of self-attention.
+- [Shakespeare_Res](https://github.com/fekoester/Shakespeare_Res): reservoirs vs attention-enhanced reservoirs vs Transformers as character-level language models.
+- [ctm-cifar-bench](https://github.com/fekoester/ctm-cifar-bench): continuous-thought-machine-style multi-tick refinement on CIFAR-10/100.
+
+## Licence
+
+MIT, see [LICENSE](LICENSE).
